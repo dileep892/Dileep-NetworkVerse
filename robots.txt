@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-GITHUB-USERNAME.github.io/network-architect-portfolio/sitemap.xml
+Sitemap: https://dileep892.github.io/network-architect-portfolio/sitemap.xml

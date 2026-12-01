@@ -157,6 +157,118 @@
       ],
       links: [["old1", "sw", "dash"], ["new1", "sw", "flow"], ["sw", "net", ""], ["sw", "wan", ""]],
       caption: "Illustrative: new platform brought in alongside the old; rules and routes migrated in controlled stages."
+
+    },
+
+    pavm: {
+      nodes: [
+        ["hw", 120, 70, "Hardware firewall", "fw", "legacy"],
+        ["vm", 600, 70, "VM-Series firewall", "fw", "target"],
+        ["hyp", 600, 235, "Hypervisor host", "dc"],
+        ["sw", 360, 150, "Core switching", "switch"],
+        ["net", 120, 235, "DC / site networks", "host"]
+      ],
+      links: [["hw", "sw", "dash"], ["vm", "sw", "flow"], ["vm", "hyp", ""], ["sw", "net", ""]],
+      caption: "Illustrative: virtual firewall brought in beside the hardware pair, then traffic moved over."
+    },
+
+    f5: {
+      nodes: [
+        ["gtm", 360, 40, "F5 GTM", "cloud", "DNS / wide IPs"],
+        ["l1", 190, 140, "LTM (hardware)", "router", "legacy"],
+        ["l2", 530, 140, "LTM (VM)", "router", "target"],
+        ["p1", 190, 245, "Pool A", "dc"],
+        ["p2", 530, 245, "Pool B", "dc"]
+      ],
+      links: [["gtm", "l1", "flow"], ["gtm", "l2", "flow"], ["l1", "p1", ""], ["l2", "p2", ""], ["l1", "l2", "dash"]],
+      caption: "Illustrative: GTM steers traffic between LTMs while one platform is upgraded or replaced."
+    },
+
+    junos: {
+      nodes: [
+        ["plan", 110, 70, "Change plan", "fw", "RFC / rollback"],
+        ["ra", 330, 70, "Router A", "router", "upgrade first"],
+        ["rb", 550, 70, "Router B", "router", "upgrade second"],
+        ["nb", 330, 225, "Neighbours / peers", "switch", "traffic stays up"]
+      ],
+      links: [["plan", "ra", "dash"], ["plan", "rb", "dash"], ["ra", "nb", "flow"], ["rb", "nb", "flow"], ["ra", "rb", ""]],
+      caption: "Illustrative: redundant pair upgraded one at a time so traffic stays on the peer."
+    },
+
+    ztp: {
+      nodes: [
+        ["cvp", 360, 40, "CloudVision (CVP)", "switch", "configlets / containers"],
+        ["dhcp", 130, 145, "DHCP / ZTP", "fw"],
+        ["sp", 360, 145, "Spine", "router"],
+        ["l1", 190, 245, "New switch", "dc", "ZTP boot"],
+        ["l2", 530, 245, "New switch", "dc", "ZTP boot"]
+      ],
+      links: [["cvp", "dhcp", "dash"], ["cvp", "sp", "flow"], ["sp", "l1", "flow"], ["sp", "l2", "flow"], ["dhcp", "l1", "dash"]],
+      caption: "Illustrative: new switches boot, reach CloudVision and receive their configuration automatically."
+    },
+
+    meraki: {
+      nodes: [
+        ["cloud", 360, 40, "Meraki dashboard", "cloud", "cloud-managed"],
+        ["sw", 360, 145, "Access switching", "switch"],
+        ["old", 610, 145, "Legacy Aruba APs", "host", "retired"],
+        ["a1", 150, 245, "Meraki AP", "router"],
+        ["a2", 360, 245, "Meraki AP", "router"],
+        ["a3", 570, 245, "Meraki AP", "router"]
+      ],
+      links: [["cloud", "sw", "flow"], ["sw", "a1", ""], ["sw", "a2", ""], ["sw", "a3", ""], ["sw", "old", "dash"]],
+      caption: "Illustrative: cloud-managed access points replace the previous controller-based wireless."
+    },
+
+    ipsecvpn: {
+      nodes: [
+        ["dc", 100, 145, "Data center", "dc"],
+        ["fw", 280, 145, "VPN firewall", "fw", "IPsec"],
+        ["net", 460, 145, "Internet", "cloud"],
+        ["c1", 640, 50, "Client A", "host"],
+        ["c2", 640, 145, "Client B", "host"],
+        ["c3", 640, 240, "Client C", "host"]
+      ],
+      links: [["dc", "fw", ""], ["fw", "net", "flow"], ["net", "c1", "flow"], ["net", "c2", "flow"], ["net", "c3", "flow"]],
+      caption: "Illustrative: one data center terminating separate IPsec tunnels for multiple clients."
+    },
+
+    sdwan: {
+      nodes: [
+        ["hub", 360, 40, "SD-WAN hub / DC", "dc"],
+        ["mpls", 150, 140, "MPLS", "router", "being retired"],
+        ["inet", 570, 140, "Internet", "cloud", "SD-WAN transport"],
+        ["b1", 110, 245, "Site 1", "host"],
+        ["b2", 290, 245, "Site 2", "host"],
+        ["b3", 470, 245, "Site 3", "host"],
+        ["b4", 640, 245, "Site 4", "host"]
+      ],
+      links: [["hub", "mpls", "dash"], ["hub", "inet", "flow"], ["mpls", "b1", "dash"], ["mpls", "b2", "dash"], ["inet", "b3", "flow"], ["inet", "b4", "flow"], ["b1", "inet", "flow"], ["b2", "inet", "flow"]],
+      caption: "Illustrative: sites move from MPLS (dashed) onto the SD-WAN overlay (animated)."
+    },
+
+    vmhost: {
+      nodes: [
+        ["srv", 360, 145, "Dell server", "dc", "hypervisor"],
+        ["sdw", 150, 55, "SD-WAN VM", "router"],
+        ["pa", 570, 55, "Palo Alto VM", "fw"],
+        ["sw", 150, 245, "LAN switching", "switch"],
+        ["wan", 570, 245, "WAN / internet", "cloud"]
+      ],
+      links: [["srv", "sdw", ""], ["srv", "pa", ""], ["sdw", "sw", "flow"], ["pa", "wan", "flow"], ["sdw", "pa", "flow"]],
+      caption: "Illustrative: SD-WAN and firewall virtual appliances consolidated on one server."
+    },
+
+    autom: {
+      nodes: [
+        ["git", 110, 60, "GitHub repo", "host", "playbooks / scripts"],
+        ["tower", 360, 60, "Ansible Tower", "switch", "jobs / RBAC"],
+        ["py", 610, 60, "Python scripts", "router"],
+        ["pa", 200, 225, "Palo Alto", "fw"],
+        ["f5", 520, 225, "F5 LTM / GTM", "cloud"]
+      ],
+      links: [["git", "tower", "flow"], ["tower", "pa", "flow"], ["tower", "f5", "flow"], ["py", "pa", "dash"], ["py", "f5", "dash"], ["git", "py", "dash"]],
+      caption: "Illustrative: versioned code in GitHub drives Ansible Tower jobs and Python tasks against devices."
     }
   };
 

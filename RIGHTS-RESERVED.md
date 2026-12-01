@@ -6,10 +6,10 @@
 
 This repository and the website published from it contain original work, including:
 
-- Written content (biography, career descriptions, philosophy and project descriptions)
-- Architecture and network diagrams and illustrations
-- Page design, layout, styling and custom code (HTML, CSS, JavaScript)
-- Branding elements, including the logo mark and social preview image
+* Written content (biography, career descriptions, philosophy and project descriptions)
+* Architecture and network diagrams and illustrations
+* Page design, layout, styling and custom code (HTML, CSS, JavaScript)
+* Branding elements, including the logo mark and social preview image
 
 ## Permitted use
 
@@ -29,6 +29,7 @@ No open-source license is granted for this work. Absence of a license means all 
 
 ## Contact
 
-Permission requests: YOUR-EMAIL (add your contact address here)
+Permission requests: dileepvelma@gmail.com
 
 *This is a plain-language statement of the owner's intent, not legal advice.*
+

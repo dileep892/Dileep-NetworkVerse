@@ -128,9 +128,7 @@
     var D = window.PortfolioDiagrams;
     var diagram = D ? D.render(p.diagram, p.title + " architecture diagram") : "";
     var cap = D ? D.caption(p.diagram) : "";
-    var banner = isT
-      ? '<div class="template-banner">Template: this is a structure to complete, not a claim of completed work.</div>'
-      : '<div class="template-banner">Grounded in my resume. Amber [bracketed] text marks details still to be added.</div>';
+    var banner = isT ? '<div class="template-banner">Template: structure to complete, not a claim of completed work.</div>' : '';
 
     var methodItems = p.method.map(function (m) { return "<li>" + ph(m) + "</li>"; }).join("");
     var riskRows = p.risks.map(function (r) { return "<tr><td>" + ph(r[0]) + "</td><td>" + ph(r[1]) + "</td></tr>"; }).join("");
@@ -169,7 +167,7 @@
 
   var list = $("#projects-list");
   if (list && window.PROJECTS) {
-    list.innerHTML = window.PROJECTS.map(projectHtml).join("");
+    list.innerHTML = window.PROJECTS.filter(function (p) { return p.show !== false; }).map(projectHtml).join("");
     $$(".project.reveal", list).forEach(function (el, i) {
       if (!("IntersectionObserver" in window) || reduceMotion) el.classList.add("is-in");
       else io && io.observe(el);

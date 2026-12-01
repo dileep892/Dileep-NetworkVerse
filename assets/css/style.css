@@ -810,11 +810,11 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--cyan); }
 
 /* ---------- Labs ---------- */
 
-.labs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.labs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .lab .pill { margin-bottom: 16px; }
 .labs-roadmap { margin-top: 30px; }
 .labs-roadmap .chips .chip { border-style: dashed; background: transparent; color: var(--muted); }
-@media (max-width: 900px) { .labs-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .labs-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Knowledge hub ---------- */
 

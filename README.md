@@ -26,8 +26,6 @@ Search the project for these and replace:
 | `YOUR-GITHUB-USERNAME` | `index.html`, `robots.txt`, `sitemap.xml` |
 | `YOUR-LINKEDIN-HANDLE` | `index.html` (contact + structured data) |
 | `YOUR-EMAIL` | `RIGHTS-RESERVED.md` |
-| AWS / F5 certification names | `index.html` (Credentials section) |
-| Amber `[bracketed]` text | `assets/js/projects.js` (project details) |
 
 Find them all with your editor's "Search in project", or on Linux/macOS: `grep -rn "YOUR-" .`
 
@@ -63,7 +61,7 @@ git push
 ```
 GitHub Pages redeploys automatically within a minute or two.
 
-- **Add or edit a project:** `assets/js/projects.js` (set `status` to `"documented"` once it is a real project and fill every field).
+- **Add or edit a project:** `assets/js/projects.js` (unfinished templates have `show: false` and stay hidden; remove that line when you complete one).
 - **Add a diagram:** add a spec in `assets/js/diagrams.js`, then reference its key from a project.
 - **Change colours:** the tokens at the top of `assets/css/style.css`.
 - **Replace the resume:** overwrite the PDF in `assets/docs/` using the same filename. Remove your phone number first.
